@@ -1,0 +1,520 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khaing Zin Thet — HR Officer & Content Strategist</title>
+<style>
+  :root {
+    --navy: #0f1f3d;
+    --navy-mid: #1a3260;
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --cream: #f5f0e8;
+    --white: #ffffff;
+    --text-dark: #1a1a2e;
+    --text-muted: #6b7280;
+    --serif: Georgia, 'Times New Roman', serif;
+    --sans: 'Segoe UI', Arial, sans-serif;
+    --mono: 'Courier New', monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); background: var(--cream); color: var(--text-dark); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(15,31,61,0.97); backdrop-filter: blur(12px);
+    padding: 0 5%; display: flex; align-items: center; justify-content: space-between;
+    height: 64px; border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+  .nav-logo { font-family: var(--serif); color: var(--gold); font-size: 1.1rem; letter-spacing: 0.04em; font-weight: bold; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75); text-decoration: none;
+    font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; transition: color 0.2s; cursor: pointer;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, #0e2a55 100%);
+    display: flex; align-items: center; padding: 80px 5% 0;
+    position: relative; overflow: hidden;
+  }
+  #hero::before {
+    content: ''; position: absolute; top: -20%; right: -10%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  #hero::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 120px; background: linear-gradient(to bottom, transparent, var(--cream));
+  }
+  .hero-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center; max-width: 1200px; margin: 0 auto; width: 100%;
+    position: relative; z-index: 1;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.3);
+    padding: 0.35rem 0.9rem; border-radius: 50px;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gold-light); margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-photo-row {
+    display: flex; align-items: center; gap: 1.2rem; margin-bottom: 1.8rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-photo-row img {
+    width: 72px; height: 72px; border-radius: 50%;
+    object-fit: cover; object-position: center top;
+    border: 2.5px solid var(--gold); box-shadow: 0 0 0 5px rgba(201,168,76,0.15);
+  }
+  .hero-photo-info { display: flex; flex-direction: column; gap: 0.2rem; }
+  .hero-photo-role { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-light); }
+  .hero-photo-loc { font-size: 0.78rem; color: rgba(255,255,255,0.5); }
+  .hero-name { font-family: var(--serif); font-size: clamp(2.8rem,5vw,4.5rem); font-weight: 900; color: var(--white); line-height: 1.05; letter-spacing: -0.02em; animation: fadeUp 0.8s 0.1s ease both; }
+  .hero-name span { color: var(--gold); }
+  .hero-title { font-size: 1rem; color: rgba(255,255,255,0.55); font-weight: 400; margin: 1rem 0; font-style: italic; animation: fadeUp 0.8s 0.2s ease both; }
+  .hero-tagline { font-family: var(--serif); font-size: 1.1rem; color: var(--gold-light); font-style: italic; margin-bottom: 2rem; animation: fadeUp 0.8s 0.3s ease both; }
+  .hero-bio { color: rgba(255,255,255,0.7); font-size: 0.92rem; line-height: 1.8; max-width: 480px; animation: fadeUp 0.8s 0.4s ease both; }
+  .hero-cta { display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap; animation: fadeUp 0.8s 0.5s ease both; }
+  .btn-primary {
+    background: var(--gold); color: var(--navy); padding: 0.75rem 1.8rem; border-radius: 4px;
+    font-weight: 700; font-size: 0.85rem; letter-spacing: 0.06em; text-decoration: none;
+    text-transform: uppercase; transition: all 0.2s; cursor: pointer; border: none;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-outline {
+    border: 1px solid rgba(201,168,76,0.4); color: var(--gold-light); padding: 0.75rem 1.8rem;
+    border-radius: 4px; font-weight: 500; font-size: 0.85rem; letter-spacing: 0.06em;
+    text-decoration: none; text-transform: uppercase; transition: all 0.2s; cursor: pointer;
+  }
+  .btn-outline:hover { border-color: var(--gold); background: rgba(201,168,76,0.08); }
+
+  /* Hero card */
+  .hero-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 16px; padding: 2.5rem; animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .hero-avatar {
+    width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--gold);
+    overflow: hidden; margin-bottom: 1.5rem; box-shadow: 0 0 0 6px rgba(201,168,76,0.15);
+  }
+  .hero-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+  .stat-item { background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.1); border-radius: 8px; padding: 1rem; }
+  .stat-num { font-family: var(--serif); font-size: 1.8rem; font-weight: 700; color: var(--gold); }
+  .stat-label { font-size: 0.72rem; color: rgba(255,255,255,0.5); margin-top: 0.2rem; letter-spacing: 0.05em; text-transform: uppercase; }
+  .contact-row { display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; }
+  .contact-chip {
+    display: flex; align-items: center; gap: 0.4rem;
+    background: rgba(255,255,255,0.06); border-radius: 6px;
+    padding: 0.5rem 0.8rem; font-size: 0.75rem; color: rgba(255,255,255,0.65);
+  }
+
+  /* SECTION BASE */
+  section { padding: 90px 5%; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+  .section-title { font-family: var(--serif); font-size: clamp(2rem,4vw,2.8rem); font-weight: 700; color: var(--navy); line-height: 1.15; margin-bottom: 1rem; }
+  .section-divider { width: 60px; height: 3px; background: linear-gradient(90deg, var(--gold), var(--gold-light)); border-radius: 2px; margin-bottom: 3rem; }
+
+  /* ABOUT */
+  #about { background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; align-items: start; }
+  .about-highlight { font-family: var(--serif); font-size: 1.3rem; color: var(--navy); line-height: 1.6; font-style: italic; margin-bottom: 1.5rem; border-left: 3px solid var(--gold); padding-left: 1.5rem; }
+  .about-text { color: #4b5563; font-size: 0.95rem; line-height: 1.9; }
+  .lang-grid { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
+  .lang-tag { background: var(--navy); color: var(--gold-light); padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; }
+  .info-list { list-style: none; margin-top: 1.5rem; }
+  .info-list li { display: flex; gap: 0.8rem; align-items: flex-start; padding: 0.7rem 0; border-bottom: 1px solid #f3f4f6; font-size: 0.88rem; color: #374151; }
+  .info-list li span:first-child { min-width: 100px; font-weight: 700; color: var(--navy); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; padding-top: 0.15rem; }
+
+  /* EXPERIENCE */
+  #experience { background: var(--cream); }
+  .timeline { position: relative; }
+  .timeline::before { content: ''; position: absolute; left: 20px; top: 0; bottom: 0; width: 1px; background: linear-gradient(to bottom, var(--gold), transparent); }
+  .timeline-item { display: grid; grid-template-columns: 60px 1fr; gap: 2rem; margin-bottom: 3rem; position: relative; }
+  .timeline-dot { width: 40px; height: 40px; border-radius: 50%; background: var(--navy); border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center; font-size: 1rem; position: relative; z-index: 1; flex-shrink: 0; margin-top: 0.3rem; }
+  .timeline-card { background: var(--white); border: 1px solid #e5e7eb; border-radius: 12px; padding: 1.8rem 2rem; transition: box-shadow 0.2s, transform 0.2s; }
+  .timeline-card:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.08); transform: translateY(-2px); }
+  .tl-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.3rem; }
+  .tl-role { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; color: var(--navy); }
+  .tl-period { font-family: var(--mono); font-size: 0.75rem; color: var(--gold); background: rgba(201,168,76,0.1); padding: 0.2rem 0.7rem; border-radius: 50px; }
+  .tl-company { font-size: 0.85rem; color: var(--gold); font-weight: 700; margin-bottom: 1rem; }
+  .tl-bullets { list-style: none; }
+  .tl-bullets li { font-size: 0.87rem; color: #4b5563; padding: 0.35rem 0; display: flex; gap: 0.7rem; align-items: flex-start; line-height: 1.6; }
+  .tl-bullets li::before { content: '▸'; color: var(--gold); flex-shrink: 0; margin-top: 0.1rem; }
+
+  /* SKILLS */
+  #skills { background: var(--navy); }
+  #skills .section-title { color: var(--white); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .skill-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(201,168,76,0.12); border-radius: 12px; padding: 1.8rem; transition: border-color 0.2s, background 0.2s; }
+  .skill-card:hover { border-color: rgba(201,168,76,0.3); background: rgba(255,255,255,0.06); }
+  .skill-cat { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-tag { background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.8); padding: 0.4rem 0.8rem; border-radius: 6px; font-size: 0.78rem; border: 1px solid rgba(255,255,255,0.08); }
+
+  /* PROJECTS */
+  #projects { background: var(--white); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.8rem; }
+  .project-card { border-radius: 14px; overflow: hidden; border: 1px solid #e5e7eb; transition: box-shadow 0.2s, transform 0.2s; background: var(--white); }
+  .project-card:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.1); transform: translateY(-3px); }
+  .project-header { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%); padding: 2rem; display: flex; align-items: center; justify-content: space-between; }
+  .project-icon { font-size: 2.2rem; }
+  .project-tag { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-light); background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.25); padding: 0.25rem 0.7rem; border-radius: 50px; }
+  .project-body { padding: 1.5rem 1.8rem 1.8rem; }
+  .project-title { font-family: var(--serif); font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: 0.6rem; }
+  .project-desc { font-size: 0.85rem; color: #6b7280; line-height: 1.7; }
+  .project-meta { display: flex; align-items: center; gap: 0.5rem; margin-top: 1rem; font-size: 0.75rem; color: var(--gold); font-weight: 700; }
+
+  /* EDUCATION */
+  #education { background: var(--cream); }
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .edu-card { background: var(--white); border-radius: 12px; padding: 1.8rem; border: 1px solid #e5e7eb; display: flex; gap: 1.2rem; align-items: flex-start; transition: box-shadow 0.2s; }
+  .edu-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+  .edu-icon { width: 44px; height: 44px; border-radius: 10px; background: var(--navy); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+  .edu-title { font-weight: 700; font-size: 0.9rem; color: var(--navy); margin-bottom: 0.2rem; }
+  .edu-org { font-size: 0.8rem; color: var(--gold); font-weight: 700; margin-bottom: 0.2rem; }
+  .edu-year { font-size: 0.75rem; color: var(--text-muted); font-family: var(--mono); }
+  .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin-top: 2.5rem; }
+  .cert-item { background: var(--white); border-radius: 10px; padding: 1.2rem 1.4rem; border-left: 3px solid var(--gold); transition: transform 0.2s; }
+  .cert-item:hover { transform: translateX(4px); }
+  .cert-name { font-size: 0.82rem; font-weight: 700; color: var(--navy); margin-bottom: 0.2rem; }
+  .cert-issuer { font-size: 0.72rem; color: var(--text-muted); }
+
+  /* CONTACT */
+  #contact { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%); text-align: center; }
+  #contact .section-title { color: var(--white); }
+  .contact-subtitle { color: rgba(255,255,255,0.6); font-size: 0.95rem; max-width: 500px; margin: 0 auto 3rem; line-height: 1.7; }
+  .contact-cards { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.2rem; }
+  .contact-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(201,168,76,0.2); border-radius: 12px; padding: 1.5rem 2rem; text-decoration: none; color: var(--white); transition: all 0.2s; min-width: 180px; text-align: center; }
+  .contact-card:hover { background: rgba(201,168,76,0.1); border-color: var(--gold); transform: translateY(-2px); }
+  .contact-card-icon { font-size: 1.8rem; margin-bottom: 0.6rem; }
+  .contact-card-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold-light); margin-bottom: 0.3rem; font-weight: 700; }
+  .contact-card-val { font-size: 0.85rem; color: rgba(255,255,255,0.8); }
+
+  footer { background: #080f1e; text-align: center; padding: 1.5rem; font-size: 0.75rem; color: rgba(255,255,255,0.3); letter-spacing: 0.05em; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+  @media (max-width: 768px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-card { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .nav-links { gap: 1rem; }
+    .nav-links a { font-size: 0.72rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">KZT</div>
+  <ul class="nav-links">
+    <li><a onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">About</a></li>
+    <li><a onclick="document.getElementById('experience').scrollIntoView({behavior:'smooth'})">Experience</a></li>
+    <li><a onclick="document.getElementById('skills').scrollIntoView({behavior:'smooth'})">Skills</a></li>
+    <li><a onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">Projects</a></li>
+    <li><a onclick="document.getElementById('education').scrollIntoView({behavior:'smooth'})">Education</a></li>
+    <li><a onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-photo-row">
+        <img src="https://i.imgur.com/SYxf2hM.jpeg" alt="Khaing Zin Thet">
+        <div class="hero-photo-info">
+          <div class="hero-photo-role">HR Officer & Content Strategist</div>
+          <div class="hero-photo-loc">📍 Hmawbi, Yangon, Myanmar</div>
+        </div>
+      </div>
+      <div class="hero-badge">
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><circle cx="5" cy="5" r="5"/></svg>
+        Available for Opportunities
+      </div>
+      <h1 class="hero-name">Khaing<br><span>Zin Thet</span></h1>
+      <p class="hero-title">HR Officer & Content Strategist · Yangon, Myanmar</p>
+      <p class="hero-tagline">"Building People. Crafting Stories. Driving Strategy."</p>
+      <p class="hero-bio">Motivated HR professional and creative content specialist with hands-on experience in HR operations, recruitment, ISO compliance, and professional content production — from training materials to brand communications.</p>
+      <div class="hero-cta">
+        <a class="btn-primary" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">View My Work ↓</a>
+        <a class="btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-avatar"><img src="https://i.imgur.com/SYxf2hM.jpeg" alt="Khaing Zin Thet"></div>
+      <div style="font-family:Georgia,serif; font-size:1.1rem; color:var(--white); font-weight:600;">Khaing Zin Thet</div>
+      <div style="font-size:0.8rem; color:rgba(255,255,255,0.45); margin:0.2rem 0 1rem;">HR Officer & Content Strategist</div>
+      <div class="stats-grid">
+        <div class="stat-item"><div class="stat-num">3+</div><div class="stat-label">Years HR Exp.</div></div>
+        <div class="stat-item"><div class="stat-num">2</div><div class="stat-label">Companies</div></div>
+        <div class="stat-item"><div class="stat-num">7+</div><div class="stat-label">Certificates</div></div>
+        <div class="stat-item"><div class="stat-num">4</div><div class="stat-label">Languages</div></div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-chip">📞 +959-767-346-010</div>
+        <div class="contact-chip">✉️ khaingzin1705@gmail.com</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-inner">
+    <p class="section-label">Who I Am</p>
+    <h2 class="section-title">About Me</h2>
+    <div class="section-divider"></div>
+    <div class="about-grid">
+      <div>
+        <ul class="info-list">
+          <li><span>Date of Birth</span> 17th May, 2001</li>
+          <li><span>Nationality</span> Burmese (Myanmar)</li>
+          <li><span>Religion</span> Buddhism</li>
+          <li><span>Status</span> Single</li>
+          <li><span>Location</span> Hmawbi, Yangon</li>
+        </ul>
+        <div style="margin-top:2rem;">
+          <p style="font-size:0.75rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--navy); margin-bottom:0.8rem;">Languages</p>
+          <div class="lang-grid">
+            <span class="lang-tag">English</span>
+            <span class="lang-tag">Burmese</span>
+            <span class="lang-tag">Japanese (N5)</span>
+            <span class="lang-tag">Korean</span>
+            <span class="lang-tag">Chinese</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="about-highlight">Motivated and responsible HR professional who bridges the gap between people strategy and creative communication.</p>
+        <p class="about-text">I am Khaing Zin Thet, an HR Officer and Content Strategist with hands-on experience in human resources operations, recruitment, employee relations, and ISO-compliant documentation. Beyond HR, I specialize in creating professional content — including menu books, pamphlets, vinyls, and training materials — that communicate clearly and leave a lasting impression.</p>
+        <p class="about-text" style="margin-top:1rem;">With a strong foundation in both people management and creative design, I bring organizational strategy and compelling communication together. I am passionate about building strong teams, crafting meaningful content, and driving operational excellence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-inner">
+    <p class="section-label">Career Journey</p>
+    <h2 class="section-title">Work Experience</h2>
+    <div class="section-divider"></div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot">✈</div>
+        <div class="timeline-card">
+          <div class="tl-header">
+            <div class="tl-role">HR Assistant → HR Officer</div>
+            <div class="tl-period">2023 – 2025</div>
+          </div>
+          <div class="tl-company">MAI In-Flight Catering Services</div>
+          <ul class="tl-bullets">
+            <li>Managed end-to-end recruitment including job advertising, candidate screening, interview coordination, and evaluation.</li>
+            <li>Prepared and maintained onboarding/offboarding documentation in line with ISO record requirements.</li>
+            <li>Monitored and updated employee records, contracts, and HR databases for accuracy and compliance.</li>
+            <li>Oversaw daily HR operations — attendance tracking, leave management, and SSB-related tasks.</li>
+            <li>Processed SSB registrations, card issuance, monthly contributions, and employee benefit claims.</li>
+            <li>Assisted in payroll calculation, employee welfare, and compensation support.</li>
+            <li>Organized employee engagement activities including monthly birthday events and company celebrations.</li>
+            <li>Coordinated with relevant departments for NHL inspections and annual drug testing programs.</li>
+            <li>Prepared HR reports, memos, and official announcements for internal communication.</li>
+            <li>Produced content materials: recruitment pamphlets, orientation training, operational training, vinyl designs, and menu books.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">🏢</div>
+        <div class="timeline-card">
+          <div class="tl-header">
+            <div class="tl-role">Human Resources Staff</div>
+            <div class="tl-period">2022 – 2023</div>
+          </div>
+          <div class="tl-company">EO Yangon Co., Ltd</div>
+          <ul class="tl-bullets">
+            <li>Checked leave forms, attendance records, and gate passes for daily HR operations.</li>
+            <li>Assisted with office management — maintaining supplies and ensuring an organized workspace.</li>
+            <li>Handled scheduling and arranged meetings for HR and office staff.</li>
+            <li>Maintained organized filing systems for employee and general office documents.</li>
+            <li>Tracked employee leave balances and assisted with payroll documentation.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-inner">
+    <p class="section-label">What I Bring</p>
+    <h2 class="section-title">Skills & Expertise</h2>
+    <div class="section-divider"></div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-cat">⚙️ HR Operations</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Recruitment</span><span class="skill-tag">Onboarding</span><span class="skill-tag">SSB Process</span><span class="skill-tag">Leave Management</span><span class="skill-tag">Payroll Support</span><span class="skill-tag">Employee Records</span><span class="skill-tag">ISO Compliance</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-cat">🎨 Content Creation</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Menu Book Design</span><span class="skill-tag">Pamphlet Design</span><span class="skill-tag">Vinyl Design</span><span class="skill-tag">Training Materials</span><span class="skill-tag">HR Communications</span><span class="skill-tag">Internal Memos</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-cat">💻 Technology</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Microsoft Office</span><span class="skill-tag">Excel (Advanced)</span><span class="skill-tag">Google Workspace</span><span class="skill-tag">PowerPoint</span><span class="skill-tag">Data Entry</span><span class="skill-tag">Reporting</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-cat">🌐 Soft Skills</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Communication</span><span class="skill-tag">Organizing</span><span class="skill-tag">Teamwork</span><span class="skill-tag">Staff Welfare</span><span class="skill-tag">Strategic Thinking</span><span class="skill-tag">Attention to Detail</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-inner">
+    <p class="section-label">My Work</p>
+    <h2 class="section-title">Projects & Content</h2>
+    <div class="section-divider"></div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-header"><div class="project-icon">📋</div><div class="project-tag">Training</div></div>
+        <div class="project-body">
+          <div class="project-title">Operational Basic Training</div>
+          <p class="project-desc">Prepared a comprehensive 72-slide operational training deck for MAI In-Flight Catering Services covering aviation knowledge, equipment, communication codes, and catering dispatch process.</p>
+          <div class="project-meta">✈ MAI In-Flight Catering Services · 2024–2025</div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-header"><div class="project-icon">📖</div><div class="project-tag">Training</div></div>
+        <div class="project-body">
+          <div class="project-title">Orientation Training (Burmese)</div>
+          <p class="project-desc">Created a full orientation training module in Burmese for new employee onboarding at MAI IFCS, covering company policies, workplace conduct, and HR procedures.</p>
+          <div class="project-meta">✈ MAI In-Flight Catering Services · 2024</div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-header"><div class="project-icon">📄</div><div class="project-tag">Content Design</div></div>
+        <div class="project-body">
+          <div class="project-title">Recruitment Pamphlet — MAI IFCS</div>
+          <p class="project-desc">Designed a professional tri-fold recruitment brochure highlighting open departments, employee benefits, company values, and contact information for job applicants.</p>
+          <div class="project-meta">🎨 Branding & Recruitment · 2024</div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-header"><div class="project-icon">🪧</div><div class="project-tag">Visual Design</div></div>
+        <div class="project-body">
+          <div class="project-title">Vinyl Banner — Join Our Team</div>
+          <p class="project-desc">Created a large-format vertical vinyl banner for MAI IFCS recruitment campaign featuring department listings, company branding, and contact details for airport display.</p>
+          <div class="project-meta">🎨 Visual Communication · 2024</div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-header"><div class="project-icon">🍽️</div><div class="project-tag">Menu Design</div></div>
+        <div class="project-body">
+          <div class="project-title">Menu Book — 8M-231</div>
+          <p class="project-desc">Produced a full-format professional menu book for in-flight catering services covering meal categories, beverage selections, and special dietary options per aviation standards.</p>
+          <div class="project-meta">📋 Catering Operations · 2024</div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-header"><div class="project-icon">📊</div><div class="project-tag">HR Analysis</div></div>
+        <div class="project-body">
+          <div class="project-title">Overtime Analysis Report</div>
+          <p class="project-desc">Developed a detailed overtime analysis report using advanced Excel, tracking employee overtime patterns, departmental trends, and cost implications to support workforce planning.</p>
+          <div class="project-meta">📈 HR Analytics & Reporting · 2024</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="section-inner">
+    <p class="section-label">Academic & Professional</p>
+    <h2 class="section-title">Education & Certifications</h2>
+    <div class="section-divider"></div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-icon">🎓</div>
+        <div><div class="edu-title">Bachelor of Computer Studies (3rd Year)</div><div class="edu-org">University of Computer Studies, Yangon (UCSY)</div><div class="edu-year">2017 – Present</div></div>
+      </div>
+      <div class="edu-card" style="border:1px solid rgba(201,168,76,0.35);">
+        <div class="edu-icon" style="background:linear-gradient(135deg,var(--gold),var(--gold-light));">🏅</div>
+        <div><div class="edu-title">Professional Diploma in Human Resources Management</div><div class="edu-org">NMA College · National Management Academy</div><div class="edu-year">Issued: 22 February 2026 · HEC Quality Assurance</div></div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-icon">🏢</div>
+        <div><div class="edu-title">Basic Business Management</div><div class="edu-org">J Virtual School</div><div class="edu-year">Cert. No: JVSBM4-2024-003 · June 2024</div></div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-icon">👥</div>
+        <div><div class="edu-title">Basic Human Resources</div><div class="edu-org">J Virtual School</div><div class="edu-year">Cert. No: JVSHR8-2024-006 · June 2024</div></div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-icon">✅</div>
+        <div><div class="edu-title">ISO 9001:2015 Quality Management Awareness</div><div class="edu-org">MAT Professional Development (QHSE)</div><div class="edu-year">7 Hours · September 27, 2025</div></div>
+      </div>
+    </div>
+    <div style="margin-top:3rem;">
+      <p style="font-size:0.8rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--navy); margin-bottom:0.5rem;">Additional Certifications</p>
+      <div class="cert-grid">
+        <div class="cert-item"><div class="cert-name">QMS Documented Information</div><div class="cert-issuer">ISO 10013:2021 — MAT Professional Development</div></div>
+        <div class="cert-item"><div class="cert-name">Advanced Excel Training</div><div class="cert-issuer">University of Computer Studies, Yangon (UCSY)</div></div>
+        <div class="cert-item"><div class="cert-name">Food Safety Training Level-1</div><div class="cert-issuer">HACCP/Food Safety — MAT Professional Development · Oct 2025</div></div>
+        <div class="cert-item"><div class="cert-name">Korean Basic Course (N5)</div><div class="cert-issuer">Spring University Myanmar (SUM) · July 2023</div></div>
+        <div class="cert-item"><div class="cert-name">Japanese N5 Class Completion</div><div class="cert-issuer">INARI Japanese Language Hub · May 2025</div></div>
+        <div class="cert-item"><div class="cert-name">English Language (Elementary)</div><div class="cert-issuer">Language Studies</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-inner">
+    <p class="section-label">Let's Connect</p>
+    <h2 class="section-title">Get in Touch</h2>
+    <div class="section-divider" style="margin:0 auto 1.5rem;"></div>
+    <p class="contact-subtitle">I'm open to new opportunities in HR, content creation, strategic operations, or training development. Feel free to reach out anytime.</p>
+    <div class="contact-cards">
+      <a href="tel:+959767346010" class="contact-card">
+        <div class="contact-card-icon">📞</div>
+        <div class="contact-card-label">Phone</div>
+        <div class="contact-card-val">+959-767-346-010</div>
+      </a>
+      <a href="mailto:khaingzin1705@gmail.com" class="contact-card">
+        <div class="contact-card-icon">✉️</div>
+        <div class="contact-card-label">Email</div>
+        <div class="contact-card-val">khaingzin1705@gmail.com</div>
+      </a>
+      <div class="contact-card">
+        <div class="contact-card-icon">📍</div>
+        <div class="contact-card-label">Location</div>
+        <div class="contact-card-val">Hmawbi, Yangon, Myanmar</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2025 Khaing Zin Thet · HR Officer & Content Strategist · Yangon, Myanmar</footer>
+
+</body>
+</html>
